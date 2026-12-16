@@ -1,0 +1,48 @@
+The MIT License below covers the code, documents, figures and data made for this repository, with the exceptions listed
+after it. The excepted material is not licensed under the MIT License.
+
+MIT License
+
+Copyright (c) 2026 Mick West
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the
+Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+EXCEPTIONS (not covered by the MIT License)
+
+1. The videos in videos/. They were made and posted on YouTube in 2014 by "RegicideAnon", and the copies here are the
+   files that the Internet Archive's Wayback Machine captured (docs/PROVENANCE.md). Their copyright belongs to their
+   maker and to the owners of any material in them. They are included, unchanged and for no commercial purpose, as fair
+   use for scholarship, research, criticism and commentary, so that anyone can repeat the analysis on the exact files
+   it describes. This repository grants no rights in them.
+
+2. Frames, parts of frames and material measured from frames of those videos that appear in figures
+   (docs/figures/paste.png; the "measured" panel of docs/figures/grain.png; the figures docs/figures/clean_*.png,
+   which show frames of the drone video, the same frames with the grain taken out, and colors and values measured from
+   them; the five stills of the explanation video, docs/figures/shared_explainer_*.png, which show frames of both
+   videos and noise measured from them; and the screenshot docs/figures/sitrec_noise_detection.jpg, which shows a
+   frame of the drone video) or in the videos in docs/videos/
+   (all three show noise measured from frames of both videos; docs/videos/shared_noise_explainer.mp4 also shows
+   frames of both). The frames are included as fair use on the same terms as the videos; the rest of each figure is
+   covered by the MIT License.
+
+3. Quotations of other people's words (posts, forum messages, manuals, articles, patents), wherever they appear. They
+   belong to their authors and are quoted for criticism, commentary and research, with sources.
+
+4. Third-party software and names. docs/ALGORITHM.md describes the behavior of a commercial plug-in (Add Grain, part of
+   Adobe After Effects; first sold by Visual Infinity as Grain Surgery), as found by a static reading of the compiled
+   plug-in and by tests on its output, for research and interoperability. No code, disassembly or other part of that
+   software is included. docs/SOURCES.md describes how the vendor's 2002 demo, as archived by the Wayback Machine, can be
+   read for scholarly research; the demo itself is not included. Adobe, After Effects, Grain Surgery, Visual Infinity,
+   YouTube, Vimeo, X and the Wayback Machine are names or trademarks of their owners. This repository is not affiliated
+   with or endorsed by any of them.

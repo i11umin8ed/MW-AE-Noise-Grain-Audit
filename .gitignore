@@ -1,0 +1,9 @@
+# Adobe's files stay local: never commit a plug-in, installer or extracted payload
+*.aex
+*.dll
+*.zip
+*.db
+# Python and build leftovers
+__pycache__/
+*.pyc
+*.so

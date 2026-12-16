@@ -1,0 +1,19 @@
+plug-in: AddGrain.aex
+  SHA-256 70559d55b4e593f1419297ba9e6e5b0caf914e0590ac0977cc55ace62e8d34e0
+  After Effects 2027 (27.0.1.10), Windows x64
+  mapped at 0x180000000 (preferred 0x180000000); imports provided: api-ms-win-crt-math-l1-1-0.dll!sqrtf, api-ms-win-crt-math-l1-1-0.dll!expf, api-ms-win-crt-math-l1-1-0.dll!sqrt, api-ms-win-crt-math-l1-1-0.dll!logf, api-ms-win-crt-time-l1-1-0.dll!clock
+  code at the 4 addresses checked against the bytes that were read
+
+A  uniform: 490 seeds x 200 values; identical bit for bit: 98000 of 98000  PASS
+   fingerprint of the plug-in's values (SHA-256): 80e95cfdd5ff415da900cf323419e9714767fe3f41749aebab70be21bfb355cd
+B  Gaussian, logf = this machine's logf: 47040 values; largest difference from gauss_many 1.45e-07 (PASS); identical to the 32-bit model: 46887 of 47040
+   fingerprint of the plug-in's values (SHA-256): 88bb5f1d47be9b6aeedfcba1c7ff8354ba3ece01fdb907ce6b648be622408b1c
+B  Gaussian, logf = 64-bit log rounded to 32 bits: 47040 values; largest difference from gauss_many 1.45e-07 (PASS); identical to the 32-bit model: 47040 of 47040
+   fingerprint of the plug-in's values (SHA-256): 71eaa8c70a57c5c4ae586c59c7864b5129beb48b3a17265f750a1407e6f2b3d5
+   logf calls so far: 47040; clock calls: 0
+C  rows (row routine 0x120e0, one row per call): 152 rectangles (frame indices 0, 5, 36, 37, 1030; Random Seed 0 and 7; first pixel 0, 17, 100; two blocks of 16 and 9 rows); 301140 values; largest difference from raw_noise 3.77e-07; values off by more than 1e-5: 0  PASS
+   control, raw_noise of the next frame index: values within 1e-5 of the plug-in's: 0 of 301140; correlation over the full 1280-pixel rows -0.031 to 0.039
+saved the plug-in's noise picture (256 x 256 pixels, frame index 36, Random Seed 0) to noise_2027.npy
+
+PASS: the plug-in's routines give the values of tools/addgrain_noise.py
+wrote results/aex_check_2027.json

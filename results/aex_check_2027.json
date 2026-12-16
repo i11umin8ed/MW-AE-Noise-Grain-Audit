@@ -1,0 +1,160 @@
+{
+ "file": "AddGrain.aex",
+ "sha256": "70559d55b4e593f1419297ba9e6e5b0caf914e0590ac0977cc55ace62e8d34e0",
+ "build": "After Effects 2027 (27.0.1.10), Windows x64",
+ "routines": {
+  "setSeed": "0x1ae80",
+  "uniform": "0x1a760",
+  "gaussian": "0x1a9a0",
+  "row": "0x120e0"
+ },
+ "numpy": "1.26.4",
+ "machine": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "A_uniform": {
+  "seeds": 490,
+  "values": 98000,
+  "identical": 98000,
+  "pass": true,
+  "fingerprint": "80e95cfdd5ff415da900cf323419e9714767fe3f41749aebab70be21bfb355cd"
+ },
+ "B_gaussian": {
+  "this machine's logf": {
+   "values": 47040,
+   "max_abs_diff_vs_gauss_many": 1.4451647945001866e-07,
+   "identical_to_32bit_model": 46887,
+   "pass": true,
+   "fingerprint": "88bb5f1d47be9b6aeedfcba1c7ff8354ba3ece01fdb907ce6b648be622408b1c"
+  },
+  "64-bit log rounded to 32 bits": {
+   "values": 47040,
+   "max_abs_diff_vs_gauss_many": 1.4451647945001866e-07,
+   "identical_to_32bit_model": 47040,
+   "pass": true,
+   "fingerprint": "71eaa8c70a57c5c4ae586c59c7864b5129beb48b3a17265f750a1407e6f2b3d5"
+  }
+ },
+ "C_rows": {
+  "routine": "row routine 0x120e0, one row per call",
+  "rectangles": 152,
+  "values": 301140,
+  "max_abs_diff": 3.7672658947940363e-07,
+  "off_by_more_than_1e-5": 0,
+  "control_values_within_1e-5": 0,
+  "control_corr_min_full_rows": -0.03052674119681674,
+  "control_corr_max_full_rows": 0.039354037635573186,
+  "stand_ins_called": null,
+  "pass": true
+ },
+ "samples": {
+  "seed": 16777473,
+  "uniform": {
+   "plugin": [
+    0.4227706789970398,
+    0.7029993534088135,
+    0.1133485957980156,
+    0.2023564875125885,
+    0.39331138134002686
+   ],
+   "model": [
+    0.4227706789970398,
+    0.7029993534088135,
+    0.1133485957980156,
+    0.2023564875125885,
+    0.39331138134002686
+   ]
+  },
+  "gaussian": {
+   "plugin": [
+    -0.3246913552284241,
+    0.8534600138664246,
+    -0.12378817796707153,
+    -0.09529190510511398,
+    -0.03207245096564293
+   ],
+   "model": [
+    -0.3246913707411006,
+    0.8534600260869618,
+    -0.12378818196632996,
+    -0.0952919078902966,
+    -0.03207245276794674
+   ]
+  },
+  "noise": [
+   {
+    "frame_index": 0,
+    "random_seed": 0,
+    "x": 0,
+    "y": 0,
+    "plugin": [
+     -0.6493827104568481,
+     1.7069200277328491,
+     -0.24757635593414307
+    ],
+    "model": [
+     -0.6493827414822012,
+     1.7069200521739236,
+     -0.24757636393265992
+    ]
+   },
+   {
+    "frame_index": 0,
+    "random_seed": 0,
+    "x": 1,
+    "y": 0,
+    "plugin": [
+     -0.19058381021022797,
+     -0.06414490193128586,
+     0.2871047258377075
+    ],
+    "model": [
+     -0.1905838157805932,
+     -0.06414490553589348,
+     0.28710473152240396
+    ]
+   },
+   {
+    "frame_index": 0,
+    "random_seed": 0,
+    "x": 2,
+    "y": 0,
+    "plugin": [
+     -0.7789627909660339,
+     0.14525540173053741,
+     0.2796376347541809
+    ],
+    "model": [
+     -0.7789627777140923,
+     0.1452553968561173,
+     0.2796376260517831
+    ]
+   },
+   {
+    "frame_index": 36,
+    "random_seed": 7,
+    "x": 640,
+    "y": 360,
+    "plugin": [
+     0.998386800289154,
+     0.19390499591827393,
+     1.981671690940857
+    ],
+    "model": [
+     0.9983867976031052,
+     0.19390498883055332,
+     1.9816716950851732
+    ]
+   }
+  ]
+ },
+ "picture": {
+  "frame_index": 36,
+  "random_seed": 0,
+  "x": 512,
+  "y": 232,
+  "width": 256,
+  "height": 256,
+  "file": "noise_2027.npy",
+  "sha256_of_values": "426cb480f8e82a1932b5b94deb049816315707581c08f2bc9f6465404e2a1aec"
+ },
+ "pass": true
+}
