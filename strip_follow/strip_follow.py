@@ -26,7 +26,7 @@ multiple of 32 away, works out where that strip's grain is in each, and writes:
   card.png    row 1 of strips.png redrawn at 1280 x 800 (the video's size), with the frame and strip numbers
   both.mp4    frames.mp4, then residual.mp4, then card.png held for --card-seconds (default 10)
 
-Usage:  python3 strip_follow.py VIDEO [--frame 0] [--strip 41] [--out DIR] [--fps 2]
+Usage:  python3 strip_follow.py VIDEO [--frame 0] [--strip 41] [--offset 36] [--out DIR] [--fps 2] [--card-seconds 10]
 Needs ffmpeg, numpy and Pillow.
 """
 import argparse, csv, os, subprocess
@@ -43,12 +43,20 @@ STRIP_PX = 64 / 3                # 21.33 video px
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_B = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+FONT_MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
 
 
-def font(size, bold=False):
+def font(size, bold=False, mono=False):
+    """DejaVu fonts where they are (most Linux systems); elsewhere Pillow's own font, by name or built in."""
+    path = FONT_MONO if mono else FONT_B if bold else FONT
+    for name in (path, os.path.basename(path)):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            pass
     try:
-        return ImageFont.truetype(FONT_B if bold else FONT, size)
-    except OSError:
+        return ImageFont.load_default(size)
+    except TypeError:                         # Pillow before 10.1
         return ImageFont.load_default()
 
 
@@ -185,15 +193,16 @@ def card(crops, vs, by_v, summary, a, fixed, path):
     d.text((40, 16), "The same grain strip in %d frames, each 32 frames after the one before" % n,
            fill=(255, 255, 255), font=font(22, True))
     f14 = font(14)
-    d.text((40, 50), "Start: video frame %d, strip %d. Each column is the red-boxed strip of one frame, cut from the "
-           "grain view (Cb residual); at the right, the mean of all %d." % (a.frame, a.strip, n),
+    d.text((40, 50), "Start: video frame %d (grain frame %d), strip %d. Each column is the red-boxed strip of one frame, "
+           "cut from the grain view (Cb residual); at the right, the mean of all %d."
+           % (a.frame, a.frame + a.offset, a.strip, n),
            fill=(210, 210, 210), font=f14)
     d.text((40, 72), "Two of these strips match at %+.3f on average, and each matches the mean of the others at %+.3f "
            "(1 = identical, 0 = unrelated)." % (fo[0], fo[1]), fill=(210, 210, 210), font=f14)
     d.text((40, 94), "Controls, each against these strips: strip %d in every frame (no swap) %+.3f; the same boxes "
            "16 frames later %+.3f." % (fixed, fx[1], la[1]), fill=(210, 210, 210), font=f14)
     w, hs, pitch, y0 = 18, 607, 26, 124
-    mono = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", 10)
+    mono = font(10, mono=True)
     d.text((62, y0 + hs + 6), "frame", fill=(220, 220, 220), font=font(11), anchor="ra")
     d.text((62, y0 + hs + 20), "strip", fill=(255, 90, 90), font=font(11), anchor="ra")
 
@@ -230,11 +239,17 @@ def still_video(png, path, seconds):
 
 
 def make_video(folder, path, fps):
-    """The PNGs of a folder, in frame order, as an H.264 video (24 fps, each PNG held for 1/fps s)."""
-    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-pattern_type", "glob",
-           "-i", os.path.join(folder, "v*.png"), "-r", "24", "-c:v", "libx264", "-crf", "12",
-           "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
-    subprocess.run(cmd, check=True)
+    """The PNGs of a folder, in frame order, as an H.264 video (24 fps, each PNG held for 1/fps s). The PNGs are
+    piped in, so this works with any FFmpeg build (Windows builds have no file-name patterns)."""
+    cmd = ["ffmpeg", "-v", "error", "-y", "-framerate", str(fps), "-f", "image2pipe", "-c:v", "png", "-i", "-",
+           "-r", "24", "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for name in sorted(n for n in os.listdir(folder) if n.startswith("v") and n.endswith(".png")):
+        with open(os.path.join(folder, name), "rb") as f:
+            p.stdin.write(f.read())
+    p.stdin.close()
+    if p.wait():
+        raise RuntimeError("ffmpeg failed making " + path)
 
 
 def join_videos(paths, path):
@@ -242,7 +257,7 @@ def join_videos(paths, path):
     lst = path + ".txt"
     with open(lst, "w") as f:
         for p in paths:
-            f.write("file '%s'\n" % os.path.abspath(p).replace("'", "'\\''"))
+            f.write("file '%s'\n" % os.path.abspath(p).replace("\\", "/").replace("'", "'\\''"))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy",
                     "-movflags", "+faststart", path], check=True)
     os.remove(lst)
@@ -253,25 +268,27 @@ def main():
     ap.add_argument("video")
     ap.add_argument("--frame", type=int, default=0, help="video frame to start from (0-1488)")
     ap.add_argument("--strip", type=int, default=41, help="strip number in that frame (0-59, from the left edge)")
+    ap.add_argument("--offset", type=int, default=OFFSET,
+                    help="grain frame = video frame + offset (default 36; others are a control)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--fps", type=float, default=2, help="boxed frames a second in the two videos (default 2)")
     ap.add_argument("--card-seconds", type=float, default=10, help="how long both.mp4 shows card.png (default 10)")
     a = ap.parse_args()
-    out = a.out or "follow_frame%d_strip%d" % (a.frame, a.strip)
+    out = a.out or "follow_frame%d_strip%d" % (a.frame, a.strip) + ("" if a.offset == OFFSET else "_offset%d" % a.offset)
     for sub in ("frames", "residual"):
         os.makedirs(os.path.join(out, sub), exist_ok=True)
 
-    G0 = a.frame + OFFSET
+    G0 = a.frame + a.offset
     phase, b0 = G0 & 31, G0 >> 5
     key = (a.strip + KEY0) ^ b0
     rows = []
     for b in range(0, 64):
-        v = 32 * b + phase - OFFSET
+        v = 32 * b + phase - a.offset
         if not 0 <= v <= LAST:
             continue
         c = (key ^ b) - KEY0
         x0, x1 = x_range(c)
-        rows.append({"video_frame": v, "grain_frame": v + OFFSET, "block": b, "strip": c,
+        rows.append({"video_frame": v, "grain_frame": v + a.offset, "block": b, "strip": c,
                      "x_from": round(x0, 2), "x_to": round(x1, 2), "where": where(c)})
     print("start: video frame %d strip %d -> grain frame %d, phase %d, block %d, key %d" % (
         a.frame, a.strip, G0, phase, b0, key))
@@ -315,7 +332,7 @@ def main():
     # frames and residual frames
     for r in rows:
         v = r["video_frame"]
-        title = "Video frame %d  =  grain frame %d   (block %d, phase %d)" % (v, v + OFFSET, r["block"], phase)
+        title = "Video frame %d  =  grain frame %d   (block %d, phase %d)" % (v, v + a.offset, r["block"], phase)
         sub = "Strip %d, x %.1f-%.1f  (%s)" % (r["strip"], r["x_from"], r["x_to"], r["where"])
         if "match_followed" in r:
             sub += "   match with the other boxed strips: %+.2f" % r["match_followed"]
@@ -337,8 +354,8 @@ def main():
     height = top + 3 * (360 * S + lab) + 20
     img = Image.new("RGB", (width, height), (24, 24, 24))
     d = ImageDraw.Draw(img)
-    d.text((12, 8), "One grain strip followed through the drone video (start: video frame %d, strip %d). "
-           "Each column is one frame; the frames are 32 apart." % (a.frame, a.strip),
+    d.text((12, 8), "One grain strip followed through the drone video (start: video frame %d, strip %d; grain frame = "
+           "video frame + %d). Each column is one frame; the frames are 32 apart." % (a.frame, a.strip, a.offset),
            fill=(255, 255, 255), font=font(16, True))
     f13 = font(13)
     fo, fx, la = summary["followed"], summary["fixed"], summary["later"]
